@@ -4,11 +4,11 @@ import { Link } from "react-router-dom";
 
 const navigation = [
   { name: "Home", href: "/", current: false },
-  { name: "Team", href: "team", current: false },
-  { name: "About Us", href: "./about-project", current: false },
-  { name: "Contact Us", href: "./contact-us", current: false },
+  { name: "Team", href: "/team", current: false },
+  { name: "About Us", href: "/about-project", current: false },
+  { name: "Contact Us", href: "/contact-us", current: false },
   { name: "Plan's", href: "", current: false },
-  { name: "Draw Now", href: "./studio", current: false },
+  { name: "Draw Now", href: "/studio", current: false },
 ];
 
 function classNames(...classes) {
@@ -37,9 +37,9 @@ export default function TopNav() {
                 <div className="hidden sm:ml-6 sm:block ">
                   <div className="flex space-x-14 ">
                     {navigation.map((item) => (
-                      <a
+                      <Link
                         key={item.name}
-                        href={item.href}
+                        to={item.href}
                         className={classNames(
                           item.current
                             ? "bg-gray-900 text-white"
@@ -49,7 +49,7 @@ export default function TopNav() {
                         aria-current={item.current ? "page" : undefined}
                       >
                         {item.name}
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 </div>
@@ -59,7 +59,7 @@ export default function TopNav() {
                 {/* Profile dropdown */}
 
                 <Link to="/login">
-                  <button class="text-white font-bold text-xl py-2.5 px-4  rounded mt-[-2px]">
+                  <button className="text-white font-bold text-xl py-2.5 px-4  rounded mt-[-2px]">
                     Login
                   </button>
                 </Link>

@@ -1,25 +1,25 @@
-import React from 'react';
-import ReactPlayer from 'react-player';
+import React from "react";
 
-const VideoBackground = ({...props}) => {
+const VideoBackground = ({ className }) => {
   return (
     <div className="video-background">
-      <ReactPlayer
-        url="https://res.cloudinary.com/daesz5k6b/video/upload/v1699797976/pwgvvms4yjtqvo1t7anj.mp4"
-        playing={true}
-        loop={true}
-        muted={true}
+      <video
+        className={className}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="none"
+        aria-hidden="true"
+        tabIndex="-1"
         width="100%"
         height="100%"
-        {...props}
-        config={{
-          file: {
-            attributes: {
-              controlsList: 'nodownload',
-            },
-          },
-        }}
-      />
+      >
+        <source
+          src="https://res.cloudinary.com/daesz5k6b/video/upload/v1699797976/pwgvvms4yjtqvo1t7anj.mp4"
+          type="video/mp4"
+        />
+      </video>
     </div>
   );
 };
